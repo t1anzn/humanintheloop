@@ -138,7 +138,11 @@ export const judging = {
         "Does your demo video clearly explain the problem, your approach, your results and its limitations, within 4 minutes?",
     },
   ],
-  notes: ["AI tools are welcome. Tell us briefly how you used them.", "The judges' decisions are final."],
+  notes: [
+    "AI tools are welcome. Tell us briefly how you used them.",
+    "Both challenges are judged on the same criteria.",
+    "The judges' decisions are final.",
+  ],
 };
 
 export const audience = {

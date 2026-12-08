@@ -134,7 +134,7 @@ function Hero() {
                 href="#challenge"
                 className="btn border border-ink/70 px-5 py-2.5 text-ink hover:bg-ink/[0.07]"
               >
-                See the challenge
+                See the challenges
               </a>
             </div>
           </Item>
@@ -175,9 +175,9 @@ function Challenge() {
   return (
     <Section
       id="challenge"
-      index="01 · Challenge"
-      title="The challenge"
-      intro="One track for everyone, set by Arc. The full brief and the data are revealed at kickoff on Day 1."
+      index="01 · Challenges"
+      title="The challenges"
+      intro="Two challenges from Arc under one theme. Both are revealed, with the data, at kickoff on Day 1, and both are judged on the same criteria."
     >
       <Reveal className="space-y-10">
         <Item className="relative overflow-hidden rounded-[1.5rem] bg-lilac p-7 text-ink sm:p-10">
@@ -411,7 +411,7 @@ function People() {
           <div>
             <p className="text-lg">Arc</p>
             <p className="mt-1 max-w-xl text-sm leading-relaxed text-muted">
-              Arc presents the challenge at kickoff on Day 1, and Arc&rsquo;s judges review every submission on Day 2.
+              Arc presents the challenges at kickoff on Day 1, and Arc&rsquo;s judges review every submission on Day 2.
             </p>
             <a href={arc.url} className="mt-3 inline-block text-sm text-lilac underline-offset-4 hover:underline">
               arcsim.io →
