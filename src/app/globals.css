@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0a0a0b;
+  --color-surface: #131215;
+  --color-surface-2: #1b1a1f;
+  --color-line: rgb(255 255 255 / 0.09);
+  --color-line-strong: rgb(255 255 255 / 0.16);
+  --color-fg: #ededef;
+  --color-muted: #a3a1aa;
+  --color-faint: #8a8794;
+  --color-lilac: #ac80ed;
+  --color-lilac-soft: #c9adf5;
+  --color-ok: #6ee7a8;
+  --color-warn: #f5c26b;
+  --color-error: #ff7a8a;
+
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --color-ink: #120c1c;
+  --color-ink-soft: #2a2136;
+
+  --breakpoint-xs: 30rem;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--color-lilac);
+    color: var(--color-bg);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-lilac);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+}
+
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+/* Poster title: heavy, wide, tight caps. */
+@utility poster-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-stretch: 110%;
+  letter-spacing: -0.035em;
+  line-height: 0.86;
+  text-transform: uppercase;
+}
+
+/* Hollow type for the poster's outlined year. */
+@utility outline-text {
+  color: transparent;
+  -webkit-text-stroke: var(--stroke-width, 2px) var(--stroke-color, var(--color-ink));
+}
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border-radius: 9999px;
+  padding: 0.55rem 1.1rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    border-color 150ms ease,
+    transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+@utility btn-primary {
+  background: var(--color-fg);
+  color: var(--color-bg);
+  &:hover {
+    background: #fff;
+  }
+}
+
+@utility btn-secondary {
+  background: var(--color-surface-2);
+  color: var(--color-fg);
+  border: 1px solid var(--color-line);
+  &:hover {
+    border-color: var(--color-line-strong);
+    background: #232128;
+  }
+}
+
+@utility card {
+  border-radius: 1rem;
+  border: 1px solid var(--color-line);
+  background: var(--color-surface);
+}
+
+@utility field {
+  width: 100%;
+  border-radius: 0.6rem;
+  border: 1px solid var(--color-line-strong);
+  background: var(--color-bg);
+  padding: 0.65rem 0.8rem;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: var(--color-fg);
+  transition:
+    border-color 120ms ease,
+    box-shadow 120ms ease;
+  &::placeholder {
+    color: var(--color-faint);
+  }
+  &:focus {
+    outline: none;
+    border-color: var(--color-lilac);
+    box-shadow: 0 0 0 3px rgb(172 128 237 / 0.25);
+  }
+  &[aria-invalid="true"] {
+    border-color: var(--color-error);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
