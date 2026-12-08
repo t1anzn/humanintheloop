@@ -12,7 +12,7 @@ const list = z
   );
 
 const schema = z.object({
-  SUBMISSION_DEADLINE: z.string().datetime({ offset: true }).default("2026-12-11T14:00:00Z"),
+  SUBMISSION_DEADLINE: z.string().datetime({ offset: true }).default("2026-12-11T15:00:00Z"),
   ARC_REVIEWERS: list,
   SUBMISSIONS_REPO: z
     .string()

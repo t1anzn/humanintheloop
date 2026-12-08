@@ -15,6 +15,7 @@ export const event = {
   venue: {
     name: "UAL Creative Computing Institute",
     address: "272 High Holborn, London WC1V 7EY",
+    rooms: "HH308 and Blueprint Café",
     mapUrl: "https://www.google.com/maps/search/?api=1&query=272+High+Holborn+London+WC1V+7EY",
   },
   registerUrl: "https://luma.com/9ntb8k1l",
@@ -31,7 +32,6 @@ export const track = {
     "Work on open problems Arc will tackle over the next year, as part of a system built to help adjudicate decisions at the top levels of cricket.",
   detail:
     "You get real smart-ball sensor data, backed by video and annotations. Explore how data and AI can make tough calls more accurate, and how to keep a human in the loop when the stakes are high.",
-  reveal: "The full challenge brief and judging criteria are revealed at kickoff on Day 1.",
 };
 
 export const arc = {
@@ -60,37 +60,90 @@ export const prizes = [
   },
 ];
 
-export type ScheduleItem = { time: string; title: string; note?: string };
+export type ScheduleItem = { time: string; title: string; note?: string; highlight?: boolean };
 
 export const schedule: { day: string; date: string; items: ScheduleItem[] }[] = [
   {
     day: "Day 1",
     date: "Thursday 10 Dec",
     items: [
-      { time: "09:30", title: "Doors open", note: "Check in, breakfast, find a seat." },
-      { time: "Morning", title: "Kickoff and challenge brief", note: "Arc reveals the full problem and the data." },
-      { time: "Morning", title: "Team formation", note: "No team yet? Form one on the spot." },
-      { time: "Afternoon", title: "Workshop with an Arc Principal Engineer" },
-      { time: "All day", title: "Build" },
-      { time: "17:30", title: "Doors close" },
+      { time: "09:30", title: "Registration", note: "Bring your student ID." },
+      { time: "09:45", title: "Welcome and briefing" },
+      { time: "10:00", title: "The challenge", note: "Arc presents, then Q&A." },
+      { time: "10:40", title: "Team formation", note: "No team yet? Form one on the spot." },
+      { time: "11:20", title: "Hacking begins", highlight: true },
+      { time: "12:00", title: "Lunch served" },
+      { time: "12:30", title: "Hacking continues" },
+      { time: "17:30", title: "Venue closes for the day" },
     ],
   },
   {
     day: "Day 2",
     date: "Friday 11 Dec",
     items: [
-      { time: "09:30", title: "Doors open", note: "Keep building." },
-      { time: "Deadline", title: "Submissions close", note: "Submit your repo through this site." },
-      { time: "Afternoon", title: "Team presentations", note: "An Arc data analyst may join online." },
-      { time: "Afternoon", title: "Judging and prizes" },
-      { time: "17:30", title: "Doors close" },
+      { time: "09:30", title: "Doors open and check-in", note: "Bring your student ID again." },
+      { time: "09:45", title: "Hacking continues" },
+      { time: "12:30", title: "Lunch served" },
+      {
+        time: "15:00",
+        title: "Hacking ends",
+        note: "Submit your demo video (max 4 minutes) and repo link via the form.",
+        highlight: true,
+      },
+      { time: "15:00", title: "Networking", note: "While the judges review submissions." },
+      {
+        time: "15:30",
+        title: "Awards ceremony",
+        note: "3rd, 2nd and 1st place revealed, with each team presenting as they collect their award.",
+        highlight: true,
+      },
+      { time: "16:00", title: "Networking" },
+      { time: "17:30", title: "Close" },
     ],
   },
 ];
 
+export const judging = {
+  intro:
+    "We're looking for AI that supports human judgement, not replaces it. A simple, honest, well-explained solution can beat a complex one.",
+  criteria: [
+    {
+      title: "Technical approach and results",
+      weight: 25,
+      detail:
+        "Does the method suit Arc's accelerometer and location data? Is it tested fairly, on data the model hasn't seen, with sensible metrics? Are the results reported honestly, including what didn't work?",
+    },
+    {
+      title: "Responsible AI and human in the loop",
+      weight: 25,
+      detail:
+        "Does the solution help an official decide, rather than decide for them? Does it show how confident it is, and flag calls that are too close to call? Have you thought about what a wrong decision costs, and which mistakes matter most?",
+    },
+    {
+      title: "Explainability and usability",
+      weight: 20,
+      detail:
+        "Could an umpire understand why the system made its call, quickly and under pressure? Is the output clear and practical in a live match setting?",
+    },
+    {
+      title: "Robustness and reproducibility",
+      weight: 15,
+      detail:
+        "Does it cope with noisy or unusual deliveries? Can someone else run your repo from its README and get the same results?",
+    },
+    {
+      title: "Communication",
+      weight: 15,
+      detail:
+        "Does your demo video clearly explain the problem, your approach, your results and its limitations, within 4 minutes?",
+    },
+  ],
+  notes: ["AI tools are welcome. Tell us briefly how you used them.", "The judges' decisions are final."],
+};
+
 export const audience = {
   intro:
-    "Open to current undergraduate students from any degree and any year. No cricket knowledge needed: this is a data problem, and Arc will supply any insight you need.",
+    "Open to current undergraduate students at UK universities, from any degree and any year. No cricket knowledge needed: this is a data problem, and Arc will supply any insight you need.",
   skills: [
     "Data science",
     "Software development",
@@ -107,13 +160,13 @@ export const rules = [
   { title: "Teams of 1 to 5", detail: "Come solo or bring a team. Every member must register on Luma separately." },
   { title: "Form teams on the day", detail: "Don't have a team? You can form or join one at kickoff." },
   { title: "Any tech, used responsibly", detail: "Use whatever languages, tools and AI you like, as long as you use them responsibly." },
-  { title: "In person", detail: "Build at CCI across both days and present at the end of Day 2." },
+  { title: "In person", detail: "Build at CCI across both days. Bring an active UK student ID, checked at check-in each day." },
 ];
 
 export const submissionSteps = [
   {
     title: "Keep your code in a GitHub repo",
-    detail: "Private is fine and expected, since you are working with Arc data. Put a README in it explaining what you built and how to run it.",
+    detail: "Private is fine and expected, since you are working with Arc data. Put a README in it explaining what you built and how to run it, so the judges can reproduce your results.",
   },
   {
     title: "Give Arc access",
@@ -121,7 +174,7 @@ export const submissionSteps = [
   },
   {
     title: "Fill in the form",
-    detail: "Paste your repo link and a link to a short demo video, then add your team, a project summary, how you approached AI responsibly, and slides if you have them.",
+    detail: "Paste your repo link and a link to your demo video (4 minutes max), then add your team, a project summary, how you approached AI responsibly, and slides if you have them.",
   },
   {
     title: "Update it until the deadline",
@@ -132,7 +185,11 @@ export const submissionSteps = [
 export const faqs = [
   {
     q: "Who can take part?",
-    a: "Current undergraduate students only, from any university, degree or year. Registration on Luma is subject to approval and places are limited.",
+    a: "Current undergraduate students at UK universities, from any degree or year. Registration on Luma is subject to approval and places are limited.",
+  },
+  {
+    q: "What should I bring?",
+    a: "An active UK-based student ID. It is checked at check-in on both days.",
   },
   {
     q: "Do I need to know about cricket?",
@@ -152,7 +209,11 @@ export const faqs = [
   },
   {
     q: "Do we need a demo video?",
-    a: "Yes. Record a short screen recording of your project working and share the link in the form. It lets Arc's judges see what you built without installing it. YouTube (unlisted), Loom or Google Drive all work, as long as anyone with the link can watch.",
+    a: "Yes, up to 4 minutes. Explain the problem, your approach, your results and its limitations, and show your project working. It lets the judges see what you built without installing it. YouTube (unlisted), Loom or Google Drive all work, as long as anyone with the link can watch.",
+  },
+  {
+    q: "How is it judged?",
+    a: "On five criteria: technical approach and results (25%), responsible AI and human in the loop (25%), explainability and usability (20%), robustness and reproducibility (15%) and communication (15%). See the Judging section above for the questions behind each one.",
   },
   {
     q: "Can I resubmit?",
@@ -160,11 +221,11 @@ export const faqs = [
   },
   {
     q: "Is food provided?",
-    a: "Yes, food is provided throughout both days.",
+    a: "Yes, lunch is served on both days.",
   },
   {
     q: "Who do I contact with questions?",
-    a: "Email k.jayavel@arts.ac.uk.",
+    a: "Ask any organiser on the day, or email k.jayavel@arts.ac.uk.",
   },
 ];
 

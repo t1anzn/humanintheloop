@@ -86,7 +86,7 @@ export function SubmitForm({ reviewers }: { reviewers: string[] }) {
         />
         <Field
           label="Demo video link"
-          hint="A short screen recording of your project working, so judges can see it without installing anything. Upload it to YouTube (unlisted is fine), Loom or Google Drive, and make sure anyone with the link can watch."
+          hint="Up to 4 minutes: the problem, your approach, your results and its limitations, with your project working so judges can see it without installing anything. Upload it to YouTube (unlisted is fine), Loom or Google Drive, and make sure anyone with the link can watch."
           name="demoUrl"
           type="url"
           inputMode="url"

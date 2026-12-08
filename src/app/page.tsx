@@ -3,7 +3,7 @@ import { Footer, Header } from "@/components/chrome";
 import { Countdown } from "@/components/countdown";
 import { DeliveryTracker } from "@/components/delivery-tracker";
 import { Entrance, Item, Reveal } from "@/components/motion";
-import { arc, audience, event, faqs, hosts, prizes, rules, schedule, submissionSteps, track } from "@/content/event";
+import { arc, audience, event, faqs, hosts, judging, prizes, rules, schedule, submissionSteps, track } from "@/content/event";
 import { config } from "@/lib/config";
 import { formatDeadline } from "@/lib/format";
 
@@ -16,6 +16,7 @@ export default function Home() {
         <Hero />
         <div className="mx-auto mt-20 max-w-6xl space-y-24 px-4 sm:mt-28 sm:space-y-32 sm:px-6">
           <Challenge />
+          <Judging />
           <ScheduleSection />
           <Prizes />
           <WhoCanJoin />
@@ -176,7 +177,7 @@ function Challenge() {
       id="challenge"
       index="01 · Challenge"
       title="The challenge"
-      intro="One track for everyone, set by Arc. The full brief and judging criteria are revealed at kickoff."
+      intro="One track for everyone, set by Arc. The full brief and the data are revealed at kickoff on Day 1."
     >
       <Reveal className="space-y-10">
         <Item className="relative overflow-hidden rounded-[1.5rem] bg-lilac p-7 text-ink sm:p-10">
@@ -210,7 +211,7 @@ function Challenge() {
 
         <Item as="div" className="grid grid-cols-2 border-y border-line">
           {[
-            { value: "2", unit: "Days to build, then present to Arc" },
+            { value: "2", unit: "Days to build, judged by Arc" },
             { value: "1-5", unit: "People per team, solo welcome" },
           ].map((s, i) => (
             <div key={s.unit} className={`py-6 ${i > 0 ? "border-l border-line pl-4 sm:pl-6" : "pr-4 sm:pr-6"}`}>
@@ -224,13 +225,42 @@ function Challenge() {
   );
 }
 
+function Judging() {
+  return (
+    <Section id="judging" index="02 · Judging" title="How it's judged" intro={judging.intro}>
+      <Rows as="ol">
+        {judging.criteria.map((c) => (
+          <Item
+            as="li"
+            key={c.title}
+            className="grid grid-cols-1 gap-3 py-7 sm:grid-cols-[9rem_minmax(0,1fr)] sm:items-baseline sm:gap-8"
+          >
+            <span className="poster-title text-[2.75rem] text-lilac sm:text-[clamp(2.5rem,6vw,3.75rem)]">{c.weight}%</span>
+            <span>
+              <span className="block text-xl font-semibold tracking-tight sm:text-2xl">{c.title}</span>
+              <span className="mt-2 block max-w-xl leading-relaxed text-muted">{c.detail}</span>
+            </span>
+          </Item>
+        ))}
+      </Rows>
+      <Reveal as="ul" className="mt-6 space-y-1.5 text-sm text-muted">
+        {judging.notes.map((n) => (
+          <Item as="li" key={n}>
+            {n}
+          </Item>
+        ))}
+      </Reveal>
+    </Section>
+  );
+}
+
 function ScheduleSection() {
   return (
     <Section
       id="schedule"
-      index="02 · Schedule"
+      index="03 · Schedule"
       title="Schedule"
-      intro={`${event.dates.long}, ${event.dates.hours}. Exact session times are confirmed on the day.`}
+      intro={`${event.dates.long}, ${event.dates.hours}, in ${event.venue.rooms}.`}
     >
       <div className="space-y-12">
         {schedule.map((d) => (
@@ -241,10 +271,10 @@ function ScheduleSection() {
             </div>
             <Rows as="ol">
               {d.items.map((it) => (
-                <Item as="li" key={it.title} className="grid grid-cols-[6rem_minmax(0,1fr)] gap-4 py-4 sm:grid-cols-[8rem_minmax(0,1fr)]">
+                <Item as="li" key={`${it.time} ${it.title}`} className="grid grid-cols-[6rem_minmax(0,1fr)] gap-4 py-4 sm:grid-cols-[8rem_minmax(0,1fr)]">
                   <span className="pt-0.5 font-mono text-sm text-lilac">{it.time}</span>
                   <span>
-                    <span className="block font-medium">{it.title}</span>
+                    <span className={`block ${it.highlight ? "font-semibold text-lilac" : "font-medium"}`}>{it.title}</span>
                     {it.note && <span className="mt-0.5 block text-sm text-muted">{it.note}</span>}
                   </span>
                 </Item>
@@ -261,9 +291,9 @@ function Prizes() {
   return (
     <Section
       id="prizes"
-      index="03 · Prizes"
+      index="04 · Prizes"
       title="Prizes"
-      intro="For the top three teams, announced after the presentations on Day 2."
+      intro="For the top three teams, revealed at the awards ceremony at 15:30 on Day 2. Each winning team presents its project as it collects its award."
     >
       <Rows as="ol">
         {prizes.map((p, i) => (
@@ -292,7 +322,7 @@ function Prizes() {
 
 function WhoCanJoin() {
   return (
-    <Section id="who" index="04 · Eligibility" title="Who can join">
+    <Section id="who" index="05 · Eligibility" title="Who can join">
       <Reveal className="space-y-10">
         <Item as="p" className="max-w-2xl text-xl leading-relaxed sm:text-2xl sm:leading-snug">
           {audience.intro}
@@ -329,7 +359,7 @@ function Submitting({ deadline }: { deadline: string }) {
   return (
     <Section
       id="submit"
-      index="05 · Submitting"
+      index="06 · Submitting"
       title="How to submit"
       intro="Submit through this site. You can resubmit as often as you like before the deadline."
     >
@@ -367,7 +397,7 @@ function Submitting({ deadline }: { deadline: string }) {
 
 function People() {
   return (
-    <Section id="people" index="06 · People and place" title="Hosts and venue">
+    <Section id="people" index="07 · People and place" title="Hosts and venue">
       <Rows as="div">
         <Item className="grid gap-2 py-6 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-6">
           <Label className="pt-1 text-muted">Hosts</Label>
@@ -381,7 +411,7 @@ function People() {
           <div>
             <p className="text-lg">Arc</p>
             <p className="mt-1 max-w-xl text-sm leading-relaxed text-muted">
-              An Arc Principal Engineer runs a workshop on Day 1. An Arc data analyst may join the presentations online.
+              Arc presents the challenge at kickoff on Day 1, and Arc&rsquo;s judges review every submission on Day 2.
             </p>
             <a href={arc.url} className="mt-3 inline-block text-sm text-lilac underline-offset-4 hover:underline">
               arcsim.io →
@@ -393,6 +423,7 @@ function People() {
           <div>
             <p className="text-lg">{event.venue.name}</p>
             <p className="mt-1 text-sm text-muted">{event.venue.address}</p>
+            <p className="mt-1 text-sm text-muted">Rooms: {event.venue.rooms}</p>
             <a href={event.venue.mapUrl} className="mt-3 inline-block text-sm text-lilac underline-offset-4 hover:underline">
               Open in Maps →
             </a>
@@ -405,7 +436,7 @@ function People() {
 
 function Faq() {
   return (
-    <Section id="faq" index="07 · FAQ" title="Questions">
+    <Section id="faq" index="08 · FAQ" title="Questions">
       <Rows as="div">
         {faqs.map((f) => (
           <Item key={f.q}>
