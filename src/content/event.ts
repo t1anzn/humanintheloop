@@ -233,4 +233,12 @@ export const faqs = [
   },
 ];
 
-export const hosts = ["Timothy Chen", "Mohamed Sahal", "Kayalvizhi Jayavel", "Olga Sutskova", "Astryd Park"];
+export const hosts = [
+  "Timothy Chen",
+  "Mohamed Sahal",
+  "Kayalvizhi Jayavel",
+  "Olga Sutskova",
+  "Astryd Park",
+  "Nishit Joshi",
+  "Paree Ruggins",
+];
