@@ -2,7 +2,6 @@ import Link from "next/link";
 import { Footer, Header } from "@/components/chrome";
 import { Countdown } from "@/components/countdown";
 import { Entrance, Item, Reveal } from "@/components/motion";
-import { ReviewDemo } from "@/components/review-demo";
 import { arc, audience, event, faqs, hosts, prizes, rules, schedule, submissionSteps, track } from "@/content/event";
 import { config } from "@/lib/config";
 import { formatDeadline } from "@/lib/format";
@@ -14,7 +13,7 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
-        <div className="mx-auto max-w-6xl space-y-24 px-4 sm:space-y-32 sm:px-6">
+        <div className="mx-auto mt-20 max-w-6xl space-y-24 px-4 sm:mt-28 sm:space-y-32 sm:px-6">
           <Challenge />
           <ScheduleSection />
           <Prizes />
@@ -162,19 +161,6 @@ function Hero() {
           </Item>
         </Entrance>
       </div>
-
-      <Reveal className="mx-auto mt-16 max-w-5xl pb-20 sm:mt-20 sm:pb-28">
-        <Item className="mb-6 text-center">
-          <p className="eyebrow">The idea in one minute</p>
-          <p className="mx-auto mt-3 max-w-xl text-muted">
-            A model makes the easy calls. When it isn&rsquo;t sure, a person decides. Drag the threshold and make the
-            calls yourself.
-          </p>
-        </Item>
-        <Item>
-          <ReviewDemo />
-        </Item>
-      </Reveal>
     </section>
   );
 }
