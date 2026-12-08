@@ -10,19 +10,13 @@ Edit that file to change what the site says.
 
 ## How submissions work
 
-Most teams will keep their code in a private repo, and Arc's Principal Engineers need to read it.
-The site uses a GitHub App so this happens automatically and safely:
-
-1. A team member installs the app on only their hackathon repo, and signs in with GitHub.
-2. The site lists the repos that person can access **and** has installed the app on. That list is the authorisation check, so nobody can submit someone else's repo.
-3. On submit, the app invites every username in `ARC_REVIEWERS` as a collaborator on that repo.
-4. It records the head commit of the default branch at submission time.
-5. It files the submission as an issue in the private `SUBMISSIONS_REPO`, labelled `submission`. Resubmitting updates the same issue and adds a comment with the new commit.
+1. A team pastes the link to their GitHub repo into the form at `/submit`, along with their project details.
+2. If the repo is private, the form asks them to add the GitHub usernames in `ARC_REVIEWERS` as collaborators themselves.
+3. The site files the submission as an issue in the private `SUBMISSIONS_REPO`, labelled `submission`.
+4. Resubmitting with the same repo link updates that issue and adds a comment. GitHub keeps the edit history of the earlier version.
 
 Submissions are rejected server-side after `SUBMISSION_DEADLINE`.
-
-On personal (non-organisation) repos GitHub only supports one collaborator role, so reviewers get write access there.
-Teams can uninstall the app after judging; that does not remove the reviewers.
+The form has no sign-in, so a hidden honeypot field filters out simple bots.
 
 ## Setup
 
@@ -31,31 +25,28 @@ pnpm install
 cp .env.example .env.local
 ```
 
-### 1. Create the GitHub App
+### 1. Create the submissions repo
 
-```bash
-pnpm github-app:create --site https://your-deployed-site.example
-```
+Create a **private** repo, for example `t1anzn/humanintheloop-submissions`, and set `SUBMISSIONS_REPO` to it.
 
-Add `--org <github-org>` to create it under an organisation instead of your personal account.
-The script opens a local page, sends you to GitHub to confirm, and writes the app credentials into `.env.local`.
+### 2. Create a token
 
-### 2. Create the submissions repo
+Create a [fine-grained personal access token](https://github.com/settings/personal-access-tokens/new) with:
 
-Create a **private** repo (for example `t1anzn/humanintheloop-submissions`), install the app on it, and set `SUBMISSIONS_REPO`.
+- **Repository access:** only the submissions repo.
+- **Permissions:** Issues, read and write.
+
+Set it as `GITHUB_TOKEN`.
 
 ### 3. Fill in the rest of `.env.local`
 
-- `ARC_REVIEWERS`: comma-separated GitHub usernames of the Arc engineers.
+- `ARC_REVIEWERS`: comma-separated GitHub usernames of the Arc engineers, shown to teams on the form.
 - `SUBMISSION_DEADLINE`: ISO 8601 time, for example `2026-12-11T14:00:00Z`.
-- `SESSION_SECRET`: output of `openssl rand -base64 32`.
-- `SITE_URL`: the public URL, used for the OAuth redirect.
 
 ### 4. Deploy
 
 Any Node host that runs Next.js works.
 On Vercel, import the repo and copy every variable from `.env.local` into the project settings.
-The private key can be pasted as-is or with `\n` escapes.
 
 ## Local development
 
@@ -63,7 +54,7 @@ The private key can be pasted as-is or with `\n` escapes.
 pnpm dev
 ```
 
-Without app credentials, set `GITHUB_FAKE=1` in `.env.local` to click through the whole submission flow against an in-memory fake.
+Without a token, set `GITHUB_FAKE=1` in `.env.local` to try the submission form against an in-memory store.
 The fake is ignored in production builds.
 
 ```bash

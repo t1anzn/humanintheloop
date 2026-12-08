@@ -9,11 +9,9 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run",
-    "github-app:create": "node scripts/create-github-app.mjs"
+    "test": "vitest run"
   },
   "dependencies": {
-    "jose": "6.3.1",
     "motion": "14.14.0",
     "next": "16.5.1",
     "octokit": "5.0.7",

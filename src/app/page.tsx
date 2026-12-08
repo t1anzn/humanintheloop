@@ -193,6 +193,9 @@ function Challenge() {
           <div>
             <Label className="text-muted">About Arc</Label>
             <p className="mt-4 text-lg leading-relaxed">{arc.blurb}</p>
+            <a href={arc.url} className="mt-4 inline-block text-sm text-lilac underline-offset-4 hover:underline">
+              Visit arcsim.io →
+            </a>
           </div>
           <div>
             <Label className="text-muted">The data</Label>
@@ -200,13 +203,12 @@ function Challenge() {
           </div>
         </Item>
 
-        <Item as="div" className="grid grid-cols-3 border-y border-line">
+        <Item as="div" className="grid grid-cols-2 border-y border-line">
           {[
-            { value: "200", unit: "Samples per second from the smart ball" },
             { value: "2", unit: "Days to build, then present to Arc" },
             { value: "1-5", unit: "People per team, solo welcome" },
           ].map((s, i) => (
-            <div key={s.unit} className={`py-6 ${i > 0 ? "border-l border-line pl-4 sm:pl-6" : "pr-4"}`}>
+            <div key={s.unit} className={`py-6 ${i > 0 ? "border-l border-line pl-4 sm:pl-6" : "pr-4 sm:pr-6"}`}>
               <p className="poster-title text-[clamp(2rem,5vw,3.25rem)] text-lilac">{s.value}</p>
               <p className="mt-3 text-sm leading-snug text-muted">{s.unit}</p>
             </div>
@@ -376,6 +378,9 @@ function People() {
             <p className="mt-1 max-w-xl text-sm leading-relaxed text-muted">
               An Arc Principal Engineer runs a workshop on Day 1. An Arc data analyst may join the presentations online.
             </p>
+            <a href={arc.url} className="mt-3 inline-block text-sm text-lilac underline-offset-4 hover:underline">
+              arcsim.io →
+            </a>
           </div>
         </Item>
         <Item className="grid gap-2 py-6 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-6">

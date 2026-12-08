@@ -35,15 +35,11 @@ export const track = {
 };
 
 export const arc = {
+  url: "https://www.arcsim.io",
   blurb:
     "Arc is the world's first fully automated cricket tracking and simulation system. It tracks and models every delivery in real time: batting, bowling, swing, seam, shot and outcome.",
   ball:
     "Arc has worked with Dukes and Kookaburra on smart cricket balls with embedded tracking tags, recording 200 location points per second alongside accelerometer data.",
-  stats: [
-    { value: "200", unit: "points / sec", label: "Ball location samples" },
-    { value: "1st", unit: "of its kind", label: "Fully automated cricket tracking" },
-    { value: "Real", unit: "match data", label: "Sensor, video and annotations" },
-  ],
 };
 
 export const prizes = [
@@ -120,16 +116,16 @@ export const submissionSteps = [
     detail: "Private is fine and expected, since you are working with Arc data. Put a README in it explaining what you built and how to run it.",
   },
   {
-    title: "Connect the repo on the submit page",
-    detail: "Install the Human in the Loop GitHub App on only your hackathon repo. This is how we share it with Arc.",
+    title: "Give Arc access",
+    detail: "If the repo is private, add Arc's Principal Engineers as collaborators. The submit page lists their GitHub usernames.",
   },
   {
     title: "Fill in the form",
-    detail: "Team, project summary, links to slides or a demo, and how you approached AI responsibly.",
+    detail: "Paste your repo link, then add your team, a project summary, links to slides or a demo, and how you approached AI responsibly.",
   },
   {
-    title: "Arc engineers get access automatically",
-    detail: "When you submit, Arc's Principal Engineers are invited to your repo and we record the exact commit you submitted.",
+    title: "Update it until the deadline",
+    detail: "Submit again with the same repo link as often as you like. Your latest entry is the one that gets judged.",
   },
 ];
 
@@ -151,12 +147,12 @@ export const faqs = [
     a: "Yes, any technology including AI is allowed, as long as you use it responsibly. The submission form asks how you did.",
   },
   {
-    q: "Why does the submit page ask me to install a GitHub App?",
-    a: "Your repo will usually be private. The app lets us invite Arc's Principal Engineers to the one repo you choose, and nothing else. You can uninstall it once judging is over.",
+    q: "My repo is private. How does Arc see it?",
+    a: "Add Arc's Principal Engineers as collaborators on the repo under Settings, then Collaborators. Their GitHub usernames are on the submit page. You can remove them once judging is over.",
   },
   {
     q: "Can I resubmit?",
-    a: "Yes. Submit again before the deadline and we update your entry with the latest commit.",
+    a: "Yes. Submit again with the same repo link before the deadline and we update your entry.",
   },
   {
     q: "Is food provided?",

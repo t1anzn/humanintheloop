@@ -1,21 +1,22 @@
 "use server";
 
 import { config, submissionReadiness } from "@/lib/config";
-import { github, SubmissionError, type SubmitResult } from "@/lib/github";
-import { getSession } from "@/lib/session";
-import { isOpen, parseSubmission, type FieldErrors } from "@/lib/submission";
+import { submissions } from "@/lib/store";
+import { isOpen, parseSubmission, repoUrl, type FieldErrors } from "@/lib/submission";
 
 export type SubmitState =
   | { status: "idle" }
   | { status: "error"; message: string; fieldErrors?: FieldErrors }
-  | { status: "success"; result: SubmitResult; projectName: string };
+  | { status: "success"; projectName: string; repoUrl: string; resubmission: boolean };
 
 export async function submitProject(_prev: SubmitState, form: FormData): Promise<SubmitState> {
   if (!submissionReadiness().ready) return { status: "error", message: "Submissions are not set up yet." };
   if (!isOpen(config.deadline)) return { status: "error", message: "Submissions are closed." };
 
-  const session = await getSession();
-  if (!session) return { status: "error", message: "Your GitHub session expired. Sign in again to submit." };
+  // Honeypot: people never see this field, so anything in it came from a bot. Pretend it worked.
+  if (form.get("website")) {
+    return { status: "success", projectName: String(form.get("projectName") ?? ""), repoUrl: "", resubmission: false };
+  }
 
   const parsed = parseSubmission(form);
   if (!parsed.ok) {
@@ -23,14 +24,10 @@ export async function submitProject(_prev: SubmitState, form: FormData): Promise
   }
 
   try {
-    const result = await github().submit(session, parsed.data);
-    return { status: "success", result, projectName: parsed.data.projectName };
+    const { resubmission } = await submissions().save({ submission: parsed.data, submittedAt: new Date() });
+    return { status: "success", projectName: parsed.data.projectName, repoUrl: repoUrl(parsed.data.repo), resubmission };
   } catch (e) {
-    if (e instanceof SubmissionError) return { status: "error", message: e.message };
     console.error("Submission failed", e);
-    return {
-      status: "error",
-      message: "Something went wrong talking to GitHub. Your entry was not saved, please try again.",
-    };
+    return { status: "error", message: "Something went wrong saving your submission. Nothing was saved, please try again." };
   }
 }

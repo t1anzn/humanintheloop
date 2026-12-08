@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { event } from "@/content/event";
+import { arc, event } from "@/content/event";
 
 export function Header() {
   return (
@@ -27,10 +27,11 @@ export function Footer() {
     <footer className="border-t border-line">
       <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-10 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
         <p>
-          Organised by the {event.organiser} with {event.partner}.{" "}
-          <a className="text-fg underline-offset-4 hover:underline" href={`mailto:${event.contactEmail}`}>
-            {event.contactEmail}
+          Organised by the {event.organiser} with{" "}
+          <a className="text-fg underline-offset-4 hover:underline" href={arc.url}>
+            {event.partner}
           </a>
+          .
         </p>
         <p>
           Registration is subject to host approval ·{" "}
