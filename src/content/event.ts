@@ -121,7 +121,7 @@ export const submissionSteps = [
   },
   {
     title: "Fill in the form",
-    detail: "Paste your repo link, then add your team, a project summary, links to slides or a demo, and how you approached AI responsibly.",
+    detail: "Paste your repo link and a link to a short demo video, then add your team, a project summary, how you approached AI responsibly, and slides if you have them.",
   },
   {
     title: "Update it until the deadline",
@@ -149,6 +149,10 @@ export const faqs = [
   {
     q: "My repo is private. How does Arc see it?",
     a: "Add Arc's Principal Engineers as collaborators on the repo under Settings, then Collaborators. Their GitHub usernames are on the submit page. You can remove them once judging is over.",
+  },
+  {
+    q: "Do we need a demo video?",
+    a: "Yes. Record a short screen recording of your project working and share the link in the form. It lets Arc's judges see what you built without installing it. YouTube (unlisted), Loom or Google Drive all work, as long as anyone with the link can watch.",
   },
   {
     q: "Can I resubmit?",

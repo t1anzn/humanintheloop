@@ -84,10 +84,17 @@ export function SubmitForm({ reviewers }: { reviewers: string[] }) {
           multiline
           rows={5}
         />
-        <div className="grid gap-5 sm:grid-cols-2">
-          <Field label="Slides link" optional name="slidesUrl" type="url" placeholder="https://" error={errors.slidesUrl} />
-          <Field label="Demo video link" optional name="demoUrl" type="url" placeholder="https://" error={errors.demoUrl} />
-        </div>
+        <Field
+          label="Demo video link"
+          hint="A short screen recording of your project working, so judges can see it without installing anything. Upload it to YouTube (unlisted is fine), Loom or Google Drive, and make sure anyone with the link can watch."
+          name="demoUrl"
+          type="url"
+          inputMode="url"
+          placeholder="https://"
+          error={errors.demoUrl}
+          autoComplete="off"
+        />
+        <Field label="Slides link" optional name="slidesUrl" type="url" inputMode="url" placeholder="https://" error={errors.slidesUrl} autoComplete="off" />
       </Fieldset>
 
       <Fieldset legend="Team members">

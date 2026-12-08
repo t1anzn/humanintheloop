@@ -68,7 +68,11 @@ export const submissionSchema = z.object({
   description: z.string().trim().min(20, "Tell us a bit more (at least 20 characters)").max(5000),
   responsibleAi: z.string().trim().min(20, "Tell us a bit more (at least 20 characters)").max(3000),
   slidesUrl: optionalUrl,
-  demoUrl: optionalUrl,
+  demoUrl: z
+    .string()
+    .trim()
+    .min(1, "Add a link to your demo video")
+    .pipe(z.string().url("Must be a full URL starting with https://")),
   members: z.array(member).min(1, "Add at least one team member").max(MAX_MEMBERS),
   consent: z.literal(true, { error: "Please confirm before submitting" }),
 });
@@ -158,10 +162,10 @@ export function renderIssueBody(r: SubmissionRecord, reviewers: string[]): strin
     `**Team:** ${esc(s.teamName)}  `,
     `**Summary:** ${esc(s.summary)}`,
     "",
+    `**Demo video:** ${s.demoUrl}  `,
     `**Repository:** ${repoUrl(s.repo)}  `,
-    `**Submitted at:** ${r.submittedAt.toISOString()}`,
     s.slidesUrl ? `**Slides:** ${s.slidesUrl}  ` : null,
-    s.demoUrl ? `**Demo:** ${s.demoUrl}` : null,
+    `**Submitted at:** ${r.submittedAt.toISOString()}`,
     "",
     "### Team",
     "| Name | Email | GitHub | LinkedIn |",
