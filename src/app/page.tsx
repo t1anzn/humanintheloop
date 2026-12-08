@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Footer, Header } from "@/components/chrome";
 import { Countdown } from "@/components/countdown";
+import { DeliveryTracker } from "@/components/delivery-tracker";
 import { Entrance, Item, Reveal } from "@/components/motion";
 import { arc, audience, event, faqs, hosts, prizes, rules, schedule, submissionSteps, track } from "@/content/event";
 import { config } from "@/lib/config";
@@ -137,7 +138,11 @@ function Hero() {
             </div>
           </Item>
 
-          <Item className="mt-10 grid gap-8 border-t-2 border-ink pt-6 sm:grid-cols-2 sm:gap-12">
+          <Item className="mt-8 sm:mt-6">
+            <DeliveryTracker className="h-24 sm:h-32" />
+          </Item>
+
+          <Item className="grid gap-8 border-t-2 border-ink pt-6 sm:grid-cols-2 sm:gap-12">
             <div>
               <p className="font-mono text-[0.65rem] tracking-[0.3em] uppercase">Date</p>
               <p className="poster-title mt-2 text-[clamp(1.9rem,4.2vw,3rem)] leading-none whitespace-nowrap">
