@@ -3,7 +3,7 @@ import { Footer, Header } from "@/components/chrome";
 import { Countdown } from "@/components/countdown";
 import { DeliveryTracker } from "@/components/delivery-tracker";
 import { Entrance, Item, Reveal } from "@/components/motion";
-import { arc, audience, event, faqs, hosts, judging, prizes, rules, schedule, submissionSteps, track } from "@/content/event";
+import { arc, audience, event, faqs, hosts, judging, prizes, rules, schedule, submissionSteps, track, type ScheduleItem } from "@/content/event";
 import { config } from "@/lib/config";
 import { formatDeadline } from "@/lib/format";
 
@@ -230,13 +230,13 @@ function Judging() {
   return (
     <Section id="judging" index="02 · Judging" title="How it's judged" intro={judging.intro}>
       <Rows as="ol">
-        {judging.criteria.map((c) => (
+        {judging.criteria.map((c, i) => (
           <Item
             as="li"
             key={c.title}
             className="grid grid-cols-1 gap-3 py-7 sm:grid-cols-[9rem_minmax(0,1fr)] sm:items-baseline sm:gap-8"
           >
-            <span className="poster-title text-[2.75rem] text-lilac sm:text-[clamp(2.5rem,6vw,3.75rem)]">{c.weight}%</span>
+            <span className="poster-title text-[2.75rem] text-lilac sm:text-[clamp(2.5rem,6vw,3.75rem)]">{String(i + 1).padStart(2, "0")}</span>
             <span>
               <span className="block text-xl font-semibold tracking-tight sm:text-2xl">{c.title}</span>
               <span className="mt-2 block max-w-xl leading-relaxed text-muted">{c.detail}</span>
@@ -257,6 +257,14 @@ function Judging() {
 
 const roomsSentence = `${schedule.map((d) => `${d.day} is in ${d.room}`).join(" and ")}.`;
 
+/** Ends each row at the next later start time, except instants like a deadline. */
+function withEnds(items: ScheduleItem[]) {
+  return items.map((it, i) => ({
+    ...it,
+    end: it.moment ? undefined : items.slice(i + 1).find((next) => next.time > it.time)?.time,
+  }));
+}
+
 function ScheduleSection() {
   return (
     <Section
@@ -268,16 +276,18 @@ function ScheduleSection() {
       <div className="space-y-12">
         {schedule.map((d) => (
           <div key={d.day}>
-            <div className="mb-4 flex items-baseline justify-between gap-4">
-              <h3 className="poster-title text-2xl sm:text-3xl">{d.day}</h3>
-              <Label className="text-right text-muted">
+            <div className="mb-4 flex flex-col gap-1.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+              <h3 className="poster-title text-2xl whitespace-nowrap sm:text-3xl">{d.day}</h3>
+              <Label className="text-muted sm:text-right">
                 {d.date} · <span className="text-lilac">{d.room}</span>
               </Label>
             </div>
             <Rows as="ol">
-              {d.items.map((it) => (
-                <Item as="li" key={`${it.time} ${it.title}`} className="grid grid-cols-[6rem_minmax(0,1fr)] gap-4 py-4 sm:grid-cols-[8rem_minmax(0,1fr)]">
-                  <span className="pt-0.5 font-mono text-sm text-lilac">{it.time}</span>
+              {withEnds(d.items).map((it) => (
+                <Item as="li" key={`${it.time} ${it.title}`} className="grid grid-cols-[7.5rem_minmax(0,1fr)] gap-3 py-4 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-4">
+                  <span className="pt-0.5 font-mono text-sm whitespace-nowrap text-lilac">
+                    {it.end ? `${it.time} - ${it.end}` : it.time}
+                  </span>
                   <span>
                     <span className={`block ${it.highlight ? "font-semibold text-lilac" : "font-medium"}`}>{it.title}</span>
                     {it.note && <span className="mt-0.5 block text-sm text-muted">{it.note}</span>}
@@ -298,7 +308,7 @@ function Prizes() {
       id="prizes"
       index="04 · Prizes"
       title="Prizes"
-      intro="For the top three teams, revealed at the awards ceremony at 15:30 on Day 2. Each winning team presents its project as it collects its award."
+      intro="For the top three teams, revealed at the awards ceremony at 17:00 on Day 2. Each winning team presents its project as it collects its award."
     >
       <Rows as="ol">
         {prizes.map((p, i) => (

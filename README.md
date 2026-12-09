@@ -40,8 +40,8 @@ Set it as `GITHUB_TOKEN`.
 
 ### 3. Fill in the rest of `.env.local`
 
-- `ARC_REVIEWERS`: comma-separated GitHub usernames of the Arc engineers, shown to teams on the form.
-- `SUBMISSION_DEADLINE`: ISO 8601 time, for example `2026-12-11T15:00:00Z`.
+- `ARC_REVIEWERS`: comma-separated GitHub usernames of the Arc engineers, shown to teams on the form. Defaults to Arc's judges: `smitharc,lindima,zccajgb`.
+- `SUBMISSION_DEADLINE`: ISO 8601 time, for example `2026-12-11T16:00:00Z`.
 
 ### 4. Deploy
 

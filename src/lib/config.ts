@@ -12,8 +12,8 @@ const list = z
   );
 
 const schema = z.object({
-  SUBMISSION_DEADLINE: z.string().datetime({ offset: true }).default("2026-12-11T15:00:00Z"),
-  ARC_REVIEWERS: list,
+  SUBMISSION_DEADLINE: z.string().datetime({ offset: true }).default("2026-12-11T16:00:00Z"),
+  ARC_REVIEWERS: list.default(["smitharc", "lindima", "zccajgb"]),
   SUBMISSIONS_REPO: z
     .string()
     .regex(/^[\w.-]+\/[\w.-]+$/, "must be owner/name")

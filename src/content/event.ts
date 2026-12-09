@@ -59,7 +59,11 @@ export const prizes = [
   },
 ];
 
-export type ScheduleItem = { time: string; title: string; note?: string; highlight?: boolean };
+/**
+ * A row's end time is the next row's start, so only start times are written here.
+ * `moment` marks an instant, like a deadline or closing time, that has no end.
+ */
+export type ScheduleItem = { time: string; title: string; note?: string; highlight?: boolean; moment?: boolean };
 
 // Each day is in a different room, on different floors. Keep this in step with the printed day plan.
 export const schedule: { day: string; date: string; room: string; items: ScheduleItem[] }[] = [
@@ -70,12 +74,12 @@ export const schedule: { day: string; date: string; room: string; items: Schedul
     items: [
       { time: "09:30", title: "Registration", note: "In Blueprint Café. Bring your student ID." },
       { time: "09:45", title: "Welcome and briefing" },
-      { time: "10:00", title: "The challenge", note: "Arc presents, then Q&A." },
-      { time: "10:40", title: "Team formation", note: "No team yet? Form one on the spot." },
-      { time: "11:20", title: "Hacking begins", highlight: true },
-      { time: "12:00", title: "Lunch served" },
-      { time: "12:30", title: "Hacking continues" },
-      { time: "17:30", title: "Venue closes for the day" },
+      { time: "10:00", title: "The challenge and technical briefing", note: "Arc presents, then Q&A." },
+      { time: "11:00", title: "Team formation", note: "No team yet? Form one on the spot." },
+      { time: "11:30", title: "Hacking begins", highlight: true },
+      { time: "12:30", title: "Lunch served" },
+      { time: "13:30", title: "Hacking continues" },
+      { time: "17:30", title: "Venue closes for the day", moment: true },
     ],
   },
   {
@@ -86,21 +90,22 @@ export const schedule: { day: string; date: string; room: string; items: Schedul
       { time: "09:30", title: "Doors open and check-in", note: "In HH308 today, not Blueprint Café. Bring your student ID again." },
       { time: "09:45", title: "Hacking continues" },
       { time: "12:30", title: "Lunch served" },
+      { time: "13:30", title: "Hacking continues" },
       {
-        time: "15:00",
+        time: "16:00",
         title: "Hacking ends",
         note: "Submit your demo video (max 4 minutes) and repo link via the form.",
         highlight: true,
+        moment: true,
       },
-      { time: "15:00", title: "Networking", note: "While the judges review submissions." },
+      { time: "16:00", title: "Networking", note: "While the judges review submissions." },
       {
-        time: "15:30",
+        time: "17:00",
         title: "Awards ceremony",
         note: "3rd, 2nd and 1st place revealed, with each team presenting as they collect their award.",
         highlight: true,
       },
-      { time: "16:00", title: "Networking" },
-      { time: "17:30", title: "Close" },
+      { time: "17:30", title: "Close", moment: true },
     ],
   },
 ];
@@ -108,41 +113,38 @@ export const schedule: { day: string; date: string; room: string; items: Schedul
 export const judging = {
   intro:
     "We're looking for AI that supports human judgement, not replaces it. A simple, honest, well-explained solution can beat a complex one.",
+  // Arc's criteria. All five carry equal weight.
   criteria: [
     {
-      title: "Technical approach and results",
-      weight: 25,
+      title: "Technical approach",
       detail:
-        "Does the method suit Arc's accelerometer and location data? Is it tested fairly, on data the model hasn't seen, with sensible metrics? Are the results reported honestly, including what didn't work?",
+        "Does your methodology suit the business requirements? Did you show creativity and find solutions well suited to the problem, rather than defaulting to standard techniques? Is the methodology feasible, and is it likely to get good results?",
     },
     {
-      title: "Responsible AI and human in the loop",
-      weight: 25,
+      title: "Human in the loop",
       detail:
-        "Does the solution help an official decide, rather than decide for them? Does it show how confident it is, and flag calls that are too close to call? Have you thought about what a wrong decision costs, and which mistakes matter most?",
+        "This is about your process, not the end product. Did you use AI responsibly? Did you play a key role in shaping the final product, or default to throwing the data at an LLM? Do you understand the problem and its complexities?",
     },
     {
       title: "Explainability and usability",
-      weight: 20,
       detail:
-        "Could an umpire understand why the system made its call, quickly and under pressure? Is the output clear and practical in a live match setting?",
+        "Do you understand how and why your system works? Do you know its strengths and weaknesses, and have you thought about its risks? Is it easy to use for a technical user?",
     },
     {
-      title: "Robustness and reproducibility",
-      weight: 15,
+      title: "Results, robustness and reproducibility",
       detail:
-        "Does it cope with noisy or unusual deliveries? Can someone else run your repo from its README and get the same results?",
+        "Did you solve the problem, and does it work on unseen data? How does it deal with edge cases and noisy or unusual data? Are its predictions deterministic and reproducible?",
     },
     {
       title: "Communication",
-      weight: 15,
       detail:
-        "Does your demo video clearly explain the problem, your approach, your results and its limitations, within 4 minutes?",
+        "Have you communicated your results effectively? Have you chosen data visualisations that show the key features? Is your work easy to understand from your demo video?",
     },
   ],
   notes: [
-    "AI tools are welcome. Tell us briefly how you used them.",
+    "All five criteria carry equal weight.",
     "Both challenges are judged on the same criteria.",
+    "AI tools are welcome. Tell us briefly how you used them.",
     "The judges' decisions are final.",
   ],
 };
@@ -223,7 +225,7 @@ export const faqs = [
   },
   {
     q: "How is it judged?",
-    a: "On five criteria: technical approach and results (25%), responsible AI and human in the loop (25%), explainability and usability (20%), robustness and reproducibility (15%) and communication (15%). See the Judging section above for the questions behind each one.",
+    a: "On five equally weighted criteria: technical approach, human in the loop, explainability and usability, results, robustness and reproducibility, and communication. See the Judging section above for the questions behind each one.",
   },
   {
     q: "Can I resubmit?",
