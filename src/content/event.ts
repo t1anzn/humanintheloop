@@ -94,7 +94,7 @@ export const schedule: { day: string; date: string; room: string; items: Schedul
       {
         time: "16:00",
         title: "Hacking ends",
-        note: "Submit your demo video (max 4 minutes) and repo link via the form.",
+        note: "Submit your demo video or presentation (max 4 minutes) and repo link via the form.",
         highlight: true,
         moment: true,
       },
@@ -138,7 +138,7 @@ export const judging = {
     {
       title: "Communication",
       detail:
-        "Have you communicated your results effectively? Have you chosen data visualisations that show the key features? Is your work easy to understand from your demo video?",
+        "Have you communicated your results effectively? Have you chosen data visualisations that show the key features? Is your work easy to understand from your demo video or presentation?",
     },
   ],
   notes: [
@@ -182,7 +182,7 @@ export const submissionSteps = [
   },
   {
     title: "Fill in the form",
-    detail: "Paste your repo link and a link to your demo video (4 minutes max), then add your team, a project summary, how you approached AI responsibly, and slides if you have them.",
+    detail: "Paste your repo link and a link to your demo video or presentation (4 minutes max), then add your team, a project summary and how you approached AI responsibly.",
   },
   {
     title: "Update it until the deadline",
@@ -220,8 +220,8 @@ export const faqs = [
     a: "Add Arc's Principal Engineers as collaborators on the repo under Settings, then Collaborators. Their GitHub usernames are on the submit page. You can remove them once judging is over.",
   },
   {
-    q: "Do we need a demo video?",
-    a: "Yes, up to 4 minutes. Explain the problem, your approach, your results and its limitations, and show your project working. It lets the judges see what you built without installing it. YouTube (unlisted), Loom or Google Drive all work, as long as anyone with the link can watch.",
+    q: "Do we need a demo video or presentation?",
+    a: "Yes, one or the other, up to 4 minutes. Explain the problem, your approach, your results and its limitations, and show your project working if you can. It lets the judges see what you built without installing it. For a video, YouTube (unlisted), Loom or Google Drive all work. For a presentation, Google Slides, Canva or a PDF on Google Drive all work. Either way, make sure anyone with the link can open it.",
   },
   {
     q: "How is it judged?",

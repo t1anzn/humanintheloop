@@ -43,9 +43,9 @@ describe("parseSubmission", () => {
     expect(r.ok && r.data.members.map((m) => m.github)).toEqual(["ada", undefined]);
   });
 
-  it("requires a demo video link", () => {
+  it("requires a demo video or presentation link", () => {
     const r = parseSubmission(form({ demoUrl: "" }));
-    expect(!r.ok && r.errors).toEqual({ demoUrl: "Add a link to your demo video" });
+    expect(!r.ok && r.errors).toEqual({ demoUrl: "Add a link to your demo video or presentation" });
   });
 
   it("reports field errors by path", () => {
@@ -132,7 +132,7 @@ describe("issue markers", () => {
     expect(findMarkedRepo(body)).toBe("team-a/hitl");
     expect(body).toContain("&lt;script&gt;");
     expect(body).toContain("**Repository:** https://github.com/Team-A/hitl");
-    expect(body).toContain("**Demo video:** https://example.com/demo");
+    expect(body).toContain("**Demo video or presentation:** https://example.com/demo");
     expect(body).toContain("`arc-eng`");
   });
 });

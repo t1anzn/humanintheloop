@@ -85,8 +85,8 @@ export function SubmitForm({ reviewers }: { reviewers: string[] }) {
           rows={5}
         />
         <Field
-          label="Demo video link"
-          hint="Up to 4 minutes: the problem, your approach, your results and its limitations, with your project working so judges can see it without installing anything. Upload it to YouTube (unlisted is fine), Loom or Google Drive, and make sure anyone with the link can watch."
+          label="Demo video or presentation link"
+          hint="Up to 4 minutes: the problem, your approach, your results and its limitations, with your project working if you can, so judges can see it without installing anything. Share a video on YouTube (unlisted is fine), Loom or Google Drive, or slides on Google Slides, Canva or Google Drive, and make sure anyone with the link can open it."
           name="demoUrl"
           type="url"
           inputMode="url"
@@ -94,7 +94,7 @@ export function SubmitForm({ reviewers }: { reviewers: string[] }) {
           error={errors.demoUrl}
           autoComplete="off"
         />
-        <Field label="Slides link" optional name="slidesUrl" type="url" inputMode="url" placeholder="https://" error={errors.slidesUrl} autoComplete="off" />
+        <Field label="Extra slides link" hint="Only if your slides aren't already in the link above." optional name="slidesUrl" type="url" inputMode="url" placeholder="https://" error={errors.slidesUrl} autoComplete="off" />
       </Fieldset>
 
       <Fieldset legend="Team members">

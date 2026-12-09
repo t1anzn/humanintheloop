@@ -20,7 +20,7 @@ export default function SubmitPage() {
         <p className="eyebrow">Submissions · {event.name}</p>
         <h1 className="mt-4 text-3xl font-semibold tracking-tight sm:text-5xl">Submit your project</h1>
         <p className="mt-5 leading-relaxed text-muted">
-          Share your team&rsquo;s GitHub repo and a short demo video, and tell us what you built. You can submit again as often as you
+          Share your team&rsquo;s GitHub repo and a short demo video or presentation, and tell us what you built. You can submit again as often as you
           like before the deadline; the latest version is the one that gets judged.
         </p>
         <p className="mt-6 inline-flex flex-wrap items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 font-mono text-xs text-muted">

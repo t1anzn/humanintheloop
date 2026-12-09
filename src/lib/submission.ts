@@ -71,7 +71,7 @@ export const submissionSchema = z.object({
   demoUrl: z
     .string()
     .trim()
-    .min(1, "Add a link to your demo video")
+    .min(1, "Add a link to your demo video or presentation")
     .pipe(z.string().url("Must be a full URL starting with https://")),
   members: z.array(member).min(1, "Add at least one team member").max(MAX_MEMBERS),
   consent: z.literal(true, { error: "Please confirm before submitting" }),
@@ -162,7 +162,7 @@ export function renderIssueBody(r: SubmissionRecord, reviewers: string[]): strin
     `**Team:** ${esc(s.teamName)}  `,
     `**Summary:** ${esc(s.summary)}`,
     "",
-    `**Demo video:** ${s.demoUrl}  `,
+    `**Demo video or presentation:** ${s.demoUrl}  `,
     `**Repository:** ${repoUrl(s.repo)}  `,
     s.slidesUrl ? `**Slides:** ${s.slidesUrl}  ` : null,
     `**Submitted at:** ${r.submittedAt.toISOString()}`,
