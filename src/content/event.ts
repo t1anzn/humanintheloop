@@ -15,7 +15,6 @@ export const event = {
   venue: {
     name: "UAL Creative Computing Institute",
     address: "272 High Holborn, London WC1V 7EY",
-    rooms: "HH308 and Blueprint Café",
     mapUrl: "https://www.google.com/maps/search/?api=1&query=272+High+Holborn+London+WC1V+7EY",
   },
   registerUrl: "https://luma.com/9ntb8k1l",
@@ -62,12 +61,14 @@ export const prizes = [
 
 export type ScheduleItem = { time: string; title: string; note?: string; highlight?: boolean };
 
-export const schedule: { day: string; date: string; items: ScheduleItem[] }[] = [
+// Each day is in a different room, on different floors. Keep this in step with the printed day plan.
+export const schedule: { day: string; date: string; room: string; items: ScheduleItem[] }[] = [
   {
     day: "Day 1",
     date: "Thursday 10 Dec",
+    room: "Blueprint Café",
     items: [
-      { time: "09:30", title: "Registration", note: "Bring your student ID." },
+      { time: "09:30", title: "Registration", note: "In Blueprint Café. Bring your student ID." },
       { time: "09:45", title: "Welcome and briefing" },
       { time: "10:00", title: "The challenge", note: "Arc presents, then Q&A." },
       { time: "10:40", title: "Team formation", note: "No team yet? Form one on the spot." },
@@ -80,8 +81,9 @@ export const schedule: { day: string; date: string; items: ScheduleItem[] }[] = 
   {
     day: "Day 2",
     date: "Friday 11 Dec",
+    room: "HH308",
     items: [
-      { time: "09:30", title: "Doors open and check-in", note: "Bring your student ID again." },
+      { time: "09:30", title: "Doors open and check-in", note: "In HH308 today, not Blueprint Café. Bring your student ID again." },
       { time: "09:45", title: "Hacking continues" },
       { time: "12:30", title: "Lunch served" },
       {
@@ -190,6 +192,10 @@ export const faqs = [
   {
     q: "Who can take part?",
     a: "Current undergraduate students at UK universities, from any degree or year. Registration on Luma is subject to approval and places are limited.",
+  },
+  {
+    q: "Where do I go each day?",
+    a: "Day 1 is in Blueprint Café and Day 2 is in HH308, both at CCI, 272 High Holborn. Head straight to that day's room for check-in.",
   },
   {
     q: "What should I bring?",

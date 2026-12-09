@@ -159,6 +159,7 @@ function Hero() {
               <p className="mt-2 leading-snug font-semibold">
                 {event.venue.name}
                 <span className="block font-normal">{event.venue.address}</span>
+                <span className="mt-1 block font-normal">{schedule.map((d) => `${d.day}: ${d.room}`).join(" · ")}</span>
               </p>
               <p className="mt-5 inline-block rounded-[1.1rem] border border-ink/70 px-3.5 py-1.5 text-sm leading-snug">
                 Event organisation: <span className="font-semibold">{event.organiser}</span>
@@ -254,20 +255,24 @@ function Judging() {
   );
 }
 
+const roomsSentence = `${schedule.map((d) => `${d.day} is in ${d.room}`).join(" and ")}.`;
+
 function ScheduleSection() {
   return (
     <Section
       id="schedule"
       index="03 · Schedule"
       title="Schedule"
-      intro={`${event.dates.long}, ${event.dates.hours}, in ${event.venue.rooms}.`}
+      intro={`${event.dates.long}, ${event.dates.hours}. ${roomsSentence}`}
     >
       <div className="space-y-12">
         {schedule.map((d) => (
           <div key={d.day}>
             <div className="mb-4 flex items-baseline justify-between gap-4">
               <h3 className="poster-title text-2xl sm:text-3xl">{d.day}</h3>
-              <Label className="text-muted">{d.date}</Label>
+              <Label className="text-right text-muted">
+                {d.date} · <span className="text-lilac">{d.room}</span>
+              </Label>
             </div>
             <Rows as="ol">
               {d.items.map((it) => (
@@ -423,7 +428,13 @@ function People() {
           <div>
             <p className="text-lg">{event.venue.name}</p>
             <p className="mt-1 text-sm text-muted">{event.venue.address}</p>
-            <p className="mt-1 text-sm text-muted">Rooms: {event.venue.rooms}</p>
+            <ul className="mt-1 text-sm text-muted">
+              {schedule.map((d) => (
+                <li key={d.day}>
+                  {d.day} ({d.date}): <span className="text-fg">{d.room}</span>
+                </li>
+              ))}
+            </ul>
             <a href={event.venue.mapUrl} className="mt-3 inline-block text-sm text-lilac underline-offset-4 hover:underline">
               Open in Maps →
             </a>
