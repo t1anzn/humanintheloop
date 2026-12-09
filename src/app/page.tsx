@@ -45,12 +45,14 @@ function Section({
   index,
   title,
   intro,
+  action,
   children,
 }: {
   id: string;
   index: string;
   title: string;
   intro?: React.ReactNode;
+  action?: React.ReactNode;
   children: React.ReactNode;
 }) {
   return (
@@ -70,6 +72,7 @@ function Section({
               {intro}
             </Item>
           )}
+          {action && <Item className="mt-6">{action}</Item>}
         </Reveal>
         <div className="min-w-0 lg:col-span-8">{children}</div>
       </div>
@@ -228,7 +231,7 @@ function Challenge() {
 
 function Judging() {
   return (
-    <Section id="judging" index="02 · Judging" title="How it's judged" intro={judging.intro}>
+    <Section id="judging" index="02 · Judging" title="How it's judged" intro={judging.intro} action={<DayPlanLink page={2}>Criteria (PDF)</DayPlanLink>}>
       <Rows as="ol">
         {judging.criteria.map((c, i) => (
           <Item
@@ -255,6 +258,15 @@ function Judging() {
   );
 }
 
+/** Opens the printable day plan: page 1 is the schedule, page 2 the judging criteria. */
+function DayPlanLink({ page = 1, children = "Day plan (PDF)" }: { page?: 1 | 2; children?: React.ReactNode }) {
+  return (
+    <a href={`${event.dayPlanUrl}#page=${page}`} target="_blank" rel="noopener" className="btn btn-secondary px-4 py-2 text-sm">
+      {children} ↗
+    </a>
+  );
+}
+
 const roomsSentence = `${schedule.map((d) => `${d.day} is in ${d.room}`).join(" and ")}.`;
 
 /** Ends each row at the next later start time, except instants like a deadline. */
@@ -272,6 +284,7 @@ function ScheduleSection() {
       index="03 · Schedule"
       title="Schedule"
       intro={`${event.dates.long}, ${event.dates.hours}. ${roomsSentence}`}
+      action={<DayPlanLink />}
     >
       <div className="space-y-12">
         {schedule.map((d) => (

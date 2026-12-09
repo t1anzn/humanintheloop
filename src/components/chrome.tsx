@@ -34,7 +34,10 @@ export function Footer() {
           .
         </p>
         <p>
-          Registration is subject to host approval ·{" "}
+          <a className="text-fg underline-offset-4 hover:underline" href={event.dayPlanUrl} target="_blank" rel="noopener">
+            Day plan (PDF)
+          </a>{" "}
+          · Registration is subject to host approval ·{" "}
           <a className="text-fg underline-offset-4 hover:underline" href={event.registerUrl}>
             Register on Luma →
           </a>

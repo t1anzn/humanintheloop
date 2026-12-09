@@ -18,6 +18,8 @@ export const event = {
     mapUrl: "https://www.google.com/maps/search/?api=1&query=272+High+Holborn+London+WC1V+7EY",
   },
   registerUrl: "https://luma.com/9ntb8k1l",
+  /** Printable two-page schedule and judging criteria, served from public/. */
+  dayPlanUrl: "/day-plan.pdf",
   repoUrl: "https://github.com/t1anzn/humanintheloop",
   contactEmail: "k.jayavel@arts.ac.uk",
   organiser: "UAL CCI ACM Student Chapter",
