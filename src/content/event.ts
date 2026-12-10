@@ -35,6 +35,57 @@ export const track = {
     "You get real smart-ball sensor data, backed by video and annotations. Explore how data and AI can make tough calls more accurate, and how to keep a human in the loop when the stakes are high.",
 };
 
+export type Challenge = {
+  title: string;
+  /** What the problem is and why it matters. */
+  problem: string;
+  /** What teams are asked to build. */
+  task: string;
+  /** Anything else to know: the data, constraints, tips. */
+  points?: string[];
+  links?: { label: string; href: string }[];
+};
+
+/**
+ * Arc's challenges. While this is empty the site says they are revealed at kickoff.
+ * The repo is public, so don't commit or push them before Arc has presented.
+ */
+export const challenges: Challenge[] = [
+  {
+    title: "LBW (leg before wicket) detection",
+    problem:
+      "In cricket, a batter may be out if the ball hits their leg pads, was going to hit the stumps, and did not hit the bat before the pads. Arc's technology can reliably predict whether the ball would have gone on to hit the stumps, but it does not currently distinguish between bat and pad.",
+    task: "Find out whether LBWs can be detected using accelerometer and location data.",
+    points: [
+      "The dataset has accelerometer and location data for four cases: bat only, pad only, pad then bat, and bat then pad.",
+      "Every data point comes with video and annotations. Arc will describe each case in detail on the day.",
+      "For an example, watch Virat Kohli given not out because the ball hit his bat first.",
+    ],
+    links: [
+      {
+        label: "Watch the Kohli review",
+        href: "https://www.skysports.com/cricket/news/11488694/should-virat-kohli-have-been-given-out-lbw-after-controversial-review",
+      },
+    ],
+  },
+  {
+    title: "Catch detection",
+    problem:
+      "If a fielder catches the ball after it touches the bat and before it bounces, the batter is out. This is usually uncontroversial, but when the ball is caught low to the ground it can be very difficult to tell whether it bounced first.",
+    task: "Find out whether you can detect if the ball hit the ground before being caught, using only accelerometer and location data.",
+    points: [
+      "Every data point comes with video and annotations.",
+      "For an example, find the video in the article captioned \"Marcus Labuschagne falls sweeping\", a contentious catch by Joe Root at midwicket.",
+    ],
+    links: [
+      {
+        label: "See the Labuschagne catch",
+        href: "https://www.skysports.com/cricket/news/11788540/england-vs-australia-day-five-of-second-ashes-test-in-a-nutshell",
+      },
+    ],
+  },
+];
+
 export const arc = {
   url: "https://www.arcsim.io",
   blurb:

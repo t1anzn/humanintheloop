@@ -3,7 +3,7 @@ import { Footer, Header } from "@/components/chrome";
 import { Countdown } from "@/components/countdown";
 import { DeliveryTracker } from "@/components/delivery-tracker";
 import { Entrance, Item, Reveal } from "@/components/motion";
-import { arc, audience, event, faqs, hosts, judging, prizes, rules, schedule, submissionSteps, track, type ScheduleItem } from "@/content/event";
+import { arc, audience, challenges, event, faqs, hosts, judging, prizes, rules, schedule, submissionSteps, track, type Challenge as ChallengeContent, type ScheduleItem } from "@/content/event";
 import { config } from "@/lib/config";
 import { formatDeadline } from "@/lib/format";
 
@@ -175,13 +175,51 @@ function Hero() {
   );
 }
 
+function ChallengeCard({ number, challenge }: { number: number; challenge: ChallengeContent }) {
+  return (
+    <Item className="overflow-hidden rounded-[1.5rem] border-2 border-lilac bg-surface">
+      <div className="bg-lilac px-7 py-5 text-ink sm:px-10 sm:py-6">
+        <p className="poster-title text-[clamp(2.1rem,6vw,3.5rem)]">Challenge {number}</p>
+      </div>
+      <div className="p-7 sm:p-10">
+        <h3 className="max-w-xl text-[clamp(1.4rem,3vw,2rem)] leading-[1.1] font-semibold tracking-tight text-balance">
+          {challenge.title}
+        </h3>
+        <p className="mt-5 max-w-xl leading-relaxed text-muted">{challenge.problem}</p>
+        <Label className="mt-8 text-muted">Your task</Label>
+        <p className="mt-3 max-w-xl leading-relaxed">{challenge.task}</p>
+        {challenge.points && (
+          <ul className="mt-6 max-w-xl list-disc space-y-2 pl-5 leading-relaxed text-muted marker:text-lilac">
+            {challenge.points.map((p) => (
+              <li key={p}>{p}</li>
+            ))}
+          </ul>
+        )}
+        {challenge.links && (
+          <div className="mt-7 flex flex-wrap gap-2.5">
+            {challenge.links.map((l) => (
+              <a key={l.href} href={l.href} target="_blank" rel="noopener" className="btn btn-secondary px-4 py-2 text-sm">
+                {l.label} ↗
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
+    </Item>
+  );
+}
+
 function Challenge() {
   return (
     <Section
       id="challenge"
       index="01 · Challenges"
       title="The challenges"
-      intro="Two challenges from Arc under one theme. Both are revealed, with the data, at kickoff on Day 1, and both are judged on the same criteria."
+      intro={
+        challenges.length
+          ? "Two challenges from Arc under one theme. Both are judged on the same criteria."
+          : "Two challenges from Arc under one theme. Both are revealed, with the data, at kickoff on Day 1, and both are judged on the same criteria."
+      }
     >
       <Reveal className="space-y-10">
         <Item className="relative overflow-hidden rounded-[1.5rem] bg-lilac p-7 text-ink sm:p-10">
@@ -198,6 +236,10 @@ function Challenge() {
             <p className="mt-3 max-w-xl leading-relaxed text-ink/80">{track.detail}</p>
           </div>
         </Item>
+
+        {challenges.map((c, i) => (
+          <ChallengeCard key={c.title} number={i + 1} challenge={c} />
+        ))}
 
         <Item className="grid gap-8 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <div>
